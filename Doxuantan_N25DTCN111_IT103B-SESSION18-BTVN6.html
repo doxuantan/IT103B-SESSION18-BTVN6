@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Task Board</title>
+
+<style>
+body{
+    font-family: Arial;
+    padding:20px;
+    background:#f4f4f4;
+}
+
+h2{
+    text-align:center;
+}
+
+.board{
+    display:flex;
+    gap:20px;
+}
+
+.column{
+    flex:1;
+    background:white;
+    padding:15px;
+    border-radius:8px;
+}
+
+.task{
+    background:#eee;
+    margin:10px 0;
+    padding:10px;
+    border-radius:6px;
+}
+
+button{
+    margin-top:5px;
+    cursor:pointer;
+}
+
+.filter{
+    margin:15px 0;
+}
+</style>
+
+</head>
+<body>
+
+<h2>Quản lý công việc</h2>
+
+<!-- FORM -->
+<form id="task-form">
+    <input id="task-input"
+        placeholder="Nhập công việc..."
+        required>
+    <button>Thêm</button>
+</form>
+
+<!-- FILTER -->
+<div class="filter">
+<select id="status-filter">
+    <option value="all">Tất cả</option>
+    <option value="todo">Chờ xử lý</option>
+    <option value="doing">Đang làm</option>
+    <option value="done">Hoàn thành</option>
+</select>
+</div>
+
+<!-- BOARD -->
+<div class="board">
+
+<div class="column">
+<h3>🕒 Chờ xử lý</h3>
+<div id="todo-list"></div>
+</div>
+
+<div class="column">
+<h3>⚙️ Đang làm</h3>
+<div id="doing-list"></div>
+</div>
+
+<div class="column">
+<h3>✅ Hoàn thành</h3>
+<div id="done-list"></div>
+</div>
+
+</div>
+
+<script src="main.js"></script>
+
+</body>
+</html>
